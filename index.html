@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Boda · Marco Antonio & Claudia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== RESET Y BASE ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --negro: #0d0d0d;
+    --blanco: #fafafa;
+    --gris: #6b6b6b;
+    --gris-claro: #e5e5e5;
+  }
+
+  
+  
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--blanco);
+    color: var(--negro);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== CONTENEDOR PRINCIPAL ===== */
+  .invitacion {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--blanco);
+    box-shadow: 0 0 60px rgba(0,0,0,0.08);
+  }
+
+  /* ===== PORTADA ===== */
+  .portada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 30px;
+    position: relative;
+    background: var(--blanco);
+  }
+
+  .portada::before {
+    content: '';
+    position: absolute;
+    inset: 25px;
+    border: 1px solid var(--negro);
+    pointer-events: none;
+  }
+
+  .portada::after {
+    content: '';
+    position: absolute;
+    inset: 33px;
+    border: 1px solid rgba(0,0,0,0.25);
+    pointer-events: none;
+  }
+
+  .portada > * { position: relative; z-index: 1; }
+
+  .subtitulo-portada {
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 30px;
+    animation: fadeDown 1.4s ease both;
+  }
+
+  .nombres {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(3rem, 12vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    animation: fadeUp 1.6s ease 0.2s both;
+  }
+
+  .nombres .amp {
+    font-style: italic;
+    font-size: 0.55em;
+    display: block;
+    margin: 12px 0;
+    font-weight: 400;
+  }
+
+  .separador {
+    width: 60px;
+    height: 1px;
+    background: var(--negro);
+    margin: 35px auto;
+    animation: grow 1.6s ease 0.6s both;
+  }
+
+  .fecha-portada {
+    font-size: 0.95rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    animation: fadeUp 1.6s ease 0.8s both;
+  }
+
+  .lugar-portada {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--gris);
+    margin-top: 8px;
+    animation: fadeUp 1.6s ease 1s both;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gris);
+    animation: bounce 2.2s ease-in-out infinite;
+    z-index: 2;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 28px;
+    background: var(--negro);
+    margin: 10px auto 0;
+  }
+
+  /* ===== SECCIONES ===== */
+  section {
+    padding: 90px 35px;
+    text-align: center;
+    position: relative;
+  }
+
+  .etiqueta {
+    font-size: 0.68rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 22px;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    margin-bottom: 30px;
+    letter-spacing: 0.02em;
+  }
+
+  p { color: var(--gris); font-size: 0.95rem; font-weight: 300; }
+
+  .texto-grande {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.25rem, 4vw, 1.6rem);
+    color: var(--negro);
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  /* Línea decorativa entre secciones */
+  .divisor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 0 35px;
+  }
+
+  .divisor::before, .divisor::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--gris-claro);
+  }
+
+  .divisor span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--negro);
+  }
+
+  /* ===== FECHA / CONTADOR ===== */
+  .fecha-bloque {
+    background: var(--negro);
+    color: var(--blanco);
+  }
+
+  .fecha-bloque .etiqueta { color: rgba(255,255,255,0.55); }
+  .fecha-bloque h2 { color: var(--blanco); }
+  .fecha-bloque p { color: rgba(255,255,255,0.7); }
+
+  .fecha-numero {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 15vw, 5.5rem);
+    line-height: 1;
+    font-weight: 300;
+    margin: 10px 0;
+  }
+
+  .fecha-mes {
+    font-size: 0.85rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .fecha-dia {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .contador {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+  }
+
+  .contador-item { min-width: 62px; }
+
+  .contador-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.1rem;
+    line-height: 1;
+    display: block;
+  }
+
+  .contador-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ===== MAPAS ===== */
+  .mapa-contenedor {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 30px auto 0;
+    border: 1px solid var(--gris-claro);
+    overflow: hidden;
+  }
+
+  .mapa-contenedor iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ===== BOTÓN BAJO LOS MAPAS ===== */
+  .acciones-mapa {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 26px;
+  }
+
+  .acciones-mapa .btn { margin-top: 0; }
+
+  /* ===== ITINERARIO ===== */
+  .itinerario-intro {
+    max-width: 46ch;
+    margin: 0 auto;
+  }
+
+  .linea-tiempo {
+    list-style: none;
+    max-width: 520px;
+    margin: 55px auto 0;
+    text-align: left;
+  }
+
+  .momento {
+    position: relative;
+    padding: 0 0 34px 30px;
+    border-left: 1px solid var(--gris-claro);
+  }
+
+  .momento:last-child { padding-bottom: 0; }
+
+  .momento::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: -3.5px;
+    width: 6px;
+    height: 6px;
+    background: var(--gris-claro);
+    transform: rotate(45deg);
+  }
+
+  .momento-clave::before {
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    background: var(--negro);
+  }
+
+  .momento-hora {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 4px;
+  }
+
+  .momento-clave .momento-hora { color: var(--negro); }
+
+  .momento h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .momento p { font-size: 0.88rem; }
+
+  .momento-lugar {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--negro);
+    margin-top: 8px;
+  }
+
+  .momento-lugar a {
+    color: var(--negro);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gris-claro);
+    transition: border-color 0.3s ease;
+  }
+
+  .momento-lugar a:hover { border-color: var(--negro); }
+
+  /* ===== BOTÓN ===== */
+  .btn {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 14px 42px;
+    border: 1px solid var(--negro);
+    color: var(--negro);
+    background: transparent;
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .btn:hover {
+    background: var(--negro);
+    color: var(--blanco);
+    letter-spacing: 0.45em;
+  }
+
+  /* ===== DRESS CODE ===== */
+  .dresscode {
+    background: var(--negro);
+    color: var(--blanco);
+  }
+
+  .dresscode .etiqueta { color: rgba(255,255,255,0.55); }
+  .dresscode h2 { color: var(--blanco); }
+  .dresscode p { color: rgba(255,255,255,0.7); }
+
+  .dresscode .texto-grande { color: var(--blanco); }
+
+  /* ===== RSVP ===== */
+  .rsvp form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 420px;
+    margin: 35px auto 0;
+    text-align: left;
+  }
+
+  .campo label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 8px;
+  }
+
+  .campo input, .campo select, .campo textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--gris-claro);
+    background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: var(--negro);
+    outline: none;
+    transition: border-color 0.3s ease;
+    border-radius: 0;
+  }
+
+  .campo input:focus, .campo select:focus, .campo textarea:focus {
+    border-color: var(--negro);
+  }
+
+  .campo textarea { resize: vertical; min-height: 90px; }
+
+  .rsvp .btn { align-self: center; }
+
+  .mensaje-exito {
+    display: none;
+    margin-top: 25px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--negro);
+  }
+
+  /* ===== PIE ===== */
+  footer {
+    text-align: center;
+    padding: 70px 35px 50px;
+    background: var(--negro);
+    color: var(--blanco);
+  }
+
+  footer .iniciales {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    margin-bottom: 18px;
+  }
+
+  footer p {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+
+  /* ===== FAMILIAS Y PADRINOS ===== */
+  .familias { max-width: 520px; margin: 40px auto 0; display: grid; gap: 38px; }
+  .familia .etiqueta { margin-bottom: 14px; }
+  .familia p.nombre-familia {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--negro);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* ===== SOBRE DE APERTURA ===== */
+  body.sobre-activo { overflow: hidden; height: 100vh; }
+  .sobre-activo .portada > * { animation-play-state: paused; }
+
+  .sobre-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 46px; background: var(--negro);
+    transition: opacity 1.1s ease, visibility 1.1s ease;
+  }
+  .sobre-overlay.saliendo { opacity: 0; visibility: hidden; }
+
+  .sobre-texto {
+    font-size: 0.65rem; letter-spacing: 0.45em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6); text-align: center; padding: 0 20px;
+    transition: opacity 0.6s ease;
+  }
+  .sobre-overlay.abierto .sobre-texto { opacity: 0; }
+  .sobre-texto.parpadeo { animation: parpadeo 2.4s ease-in-out infinite; }
+
+  .envelope {
+    position: relative; width: min(86vw, 440px); aspect-ratio: 3 / 2;
+    perspective: 1200px; cursor: pointer;
+  }
+  .env-fondo {
+    position: absolute; inset: 0; background: #e4dfd3;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.65);
+  }
+  .env-carta {
+    position: absolute; left: 7%; right: 7%; top: 8%; bottom: 8%; z-index: 2;
+    background: var(--blanco); border: 1px solid var(--gris-claro);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: var(--negro);
+    transition: transform 1.3s cubic-bezier(.3,.7,.2,1) 0.7s;
+  }
+  .env-carta small { font-size: 0.5rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gris); }
+  .env-carta strong {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300;
+    font-size: clamp(1.3rem, 6vw, 1.9rem); margin: 8px 0; line-height: 1.2;
+  }
+  .env-carta span { font-size: 0.6rem; letter-spacing: 0.3em; color: var(--gris); }
+  .sobre-overlay.abierto .env-carta { transform: translateY(-48%); }
+
+  .env-izq, .env-der, .env-inf { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .env-izq { background: #ebe7dc; clip-path: polygon(0 0, 52% 50%, 0 100%); }
+  .env-der { background: #e9e5d9; clip-path: polygon(100% 0, 48% 50%, 100% 100%); }
+  .env-inf { background: linear-gradient(#f3f0e8, #ebe7dc); clip-path: polygon(0 100%, 50% 44%, 100% 100%); }
+
+  .env-solapa {
+    position: absolute; left: 0; right: 0; top: 0; height: 56%; z-index: 4;
+    background: linear-gradient(#f6f3ec, #e6e1d5); clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center; transition: transform 0.9s ease, z-index 0s 0.45s;
+  }
+  .sobre-overlay.abierto .env-solapa { transform: rotateX(180deg); z-index: 1; }
+
+  .sello {
+    position: absolute; left: 50%; top: 56%; z-index: 5;
+    width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%;
+    border: 0; cursor: pointer; background: radial-gradient(circle at 35% 30%, #2b2b2b, #0d0d0d 70%);
+    color: #ece8de; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5), inset 0 0 0 4px #0d0d0d, inset 0 0 0 5px rgba(255,255,255,0.22);
+    animation: pulso 2.4s ease-out infinite;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .sobre-overlay.abierto .sello { opacity: 0; transform: scale(0.6); animation: none; }
+
+  /* ===== GRABADO DE FLORES EN EL SOBRE ===== */
+  .env-grabado { position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    filter: drop-shadow(1px 1px 0 rgba(255,255,255,0.9)) drop-shadow(-1px -1px 0 rgba(0,0,0,0.14)); }
+  .env-grabado svg { position: absolute; width: 36%; aspect-ratio: 1; }
+  .esq-bi { left: 1.5%; bottom: 2%; transform: scaleY(-1); }
+  .esq-bd { right: 1.5%; bottom: 2%; transform: scale(-1, -1); }
+  .env-grabado svg, .env-solapa svg {
+    fill: rgba(255,255,255,0.18); stroke: #b8b19f; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .env-solapa svg { position: absolute; inset: 0; width: 100%; height: 100%;
+    filter: drop-shadow(1px 1px 0 rgba(255,255,255,0.9)) drop-shadow(-1px -1px 0 rgba(0,0,0,0.12)); }
+
+  @keyframes pulso {
+    0% { box-shadow: 0 6px 16px rgba(0,0,0,0.5), 0 0 0 0 rgba(255,255,255,0.35); }
+    70%, 100% { box-shadow: 0 6px 16px rgba(0,0,0,0.5), 0 0 0 22px rgba(255,255,255,0); }
+  }
+  @keyframes parpadeo { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+
+  /* ===== ANIMACIONES ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes grow {
+    from { width: 0; opacity: 0; }
+    to { width: 60px; opacity: 1; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 480px) {
+    section { padding: 70px 24px; }
+    .contador { gap: 20px; }
+    .portada::before { inset: 16px; }
+    .portada::after { inset: 23px; }
+    .linea-tiempo { margin-top: 40px; }
+    .momento { padding-left: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="sobre-activo">
+
+<div class="sobre-overlay" id="sobre">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="flor" viewBox="-20 -20 40 40">
+      <ellipse cx="0" cy="-10" rx="5.5" ry="9.5"/>
+      <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" transform="rotate(288)"/>
+      <circle r="3.2"/><circle r="1"/>
+    </symbol>
+    <symbol id="hoja" viewBox="0 0 30 12">
+      <path d="M1 6 C8 -1 21 -1 29 6 C21 13 8 13 1 6Z"/><path fill="none" d="M3 6H27"/>
+    </symbol>
+    <symbol id="esquina" viewBox="0 0 120 120">
+      <path fill="none" d="M4 4C28 10 50 32 56 62S48 102 28 116"/>
+      <path fill="none" d="M4 4C10 28 32 50 62 56S102 48 116 28"/>
+      <use href="#hoja" x="40" y="82" width="26" height="10" transform="rotate(60 53 87)"/>
+      <use href="#hoja" x="74" y="48" width="26" height="10" transform="rotate(30 87 53)"/>
+      <use href="#hoja" x="10" y="96" width="22" height="9" transform="rotate(-65 21 100.5)"/>
+      <use href="#hoja" x="89" y="16.5" width="22" height="9" transform="rotate(155 100 21)"/>
+      <use href="#flor" x="12" y="12" width="40" height="40"/>
+      <use href="#flor" x="48" y="48" width="26" height="26"/>
+      <use href="#flor" x="4" y="62" width="22" height="22"/>
+      <use href="#flor" x="62" y="4" width="22" height="22"/>
+    </symbol>
+  </defs></svg>
+  <p class="sobre-texto">Con gran alegría te invitamos</p>
+  <div class="envelope" id="envelope">
+    <div class="env-fondo"></div>
+    <div class="env-carta">
+      <small>Nos casamos</small>
+      <strong>Marco Antonio &amp; Claudia</strong>
+      <span>06 · 02 · 2027</span>
+    </div>
+    <div class="env-izq"></div>
+    <div class="env-der"></div>
+    <div class="env-inf"></div>
+    <div class="env-grabado">
+      <svg class="esq-bi" viewBox="0 0 120 120"><use href="#esquina"/></svg>
+      <svg class="esq-bd" viewBox="0 0 120 120"><use href="#esquina"/></svg>
+    </div>
+    <div class="env-solapa">
+      <svg viewBox="0 0 268 100" preserveAspectRatio="xMidYMid meet">
+        <path fill="none" d="M60 54C90 64 110 52 134 68C158 52 178 64 208 54"/>
+        <use href="#hoja" x="64" y="40" width="34" height="12" transform="rotate(-20 81 46)"/>
+        <use href="#hoja" x="170" y="40" width="34" height="12" transform="rotate(20 187 46)"/>
+        <use href="#flor" x="77" y="15" width="30" height="30"/>
+        <use href="#flor" x="161" y="15" width="30" height="30"/>
+        <use href="#flor" x="104" y="6" width="60" height="60"/>
+      </svg>
+    </div>
+    <button class="sello" id="abrir-sobre" aria-label="Abrir invitación">M&amp;C</button>
+  </div>
+  <p class="sobre-texto parpadeo">Toca el sello para abrir</p>
+</div>
+
+<div class="invitacion">
+
+  <!-- ===== PORTADA ===== -->
+  <header class="portada">
+    <p class="subtitulo-portada">Nos casamos</p>
+    <h1 class="nombres">
+      Marco Antonio
+      <span class="amp">&</span>
+      Claudia
+    </h1>
+    <div class="separador"></div>
+    <p class="fecha-portada">06 · 02 · 2027</p>
+    <p class="lugar-portada">Salón Andrés Soler</p>
+    <div class="scroll-hint">Desliza</div>
+  </header>
+
+  <!-- ===== FRASE ===== -->
+  <section class="reveal">
+    <p class="etiqueta">Con la bendición de Dios y nuestros padres</p>
+    <p class="texto-grande">
+      “Hemos decidido unir nuestros caminos<br>
+      y celebrar el amor que nos encontró.”
+    </p>
+    <p style="margin-top:28px;">
+      Es un honor invitarte a compartir con nosotros<br>
+      el día más importante de nuestras vidas.
+    </p>
+  </section>
+
+  <!-- ===== PADRES Y PADRINOS ===== -->
+  <section class="reveal">
+    <p class="etiqueta">Nuestras familias</p>
+    <h2>Con todo nuestro cariño</h2>
+    <div class="familias">
+      <div class="familia">
+        <p class="etiqueta">Padres de la novia</p>
+        <p class="nombre-familia">Narciso Ramírez Sánchez<br>Ma. Guadalupe Castillo Mora</p>
+      </div>
+      <div class="familia">
+        <p class="etiqueta">Padres del novio</p>
+        <p class="nombre-familia">Marcos Castañeda<br>Yolanda Gaureta</p>
+      </div>
+      <div class="familia">
+        <p class="etiqueta">Padrinos de velación</p>
+        <p class="nombre-familia">José Guadalupe Gómez Mota<br>Carla Oréo Juárez</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divisor"><span>✦</span></div>
+
+  <!-- ===== CEREMONIA ===== -->
+  <section class="reveal" id="ceremonia">
+    <p class="etiqueta">Ceremonia</p>
+    <h2>Misa nupcial</h2>
+    <p>Templo de San Isidro Labrador</p>
+    <p>Sábado 6 de febrero de 2027 · 3:00 PM</p>
+    <div class="mapa-contenedor">
+      <iframe
+        title="Mapa del Templo de San Isidro Labrador, iglesia de la misa"
+        src="https://maps.google.com/maps?q=20.5816032,-100.494828&z=17&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="acciones-mapa">
+      <a class="btn"
+         href="https://maps.app.goo.gl/XDhQAvcSwBz4v6rs9"
+         target="_blank"
+         rel="noopener"
+         aria-label="Abrir en Google Maps la ubicación de la misa">Cómo llegar</a>
+    </div>
+  </section>
+
+  <!-- ===== MAPA DEL SALÓN ===== -->
+  <section class="reveal" id="recepcion">
+    <p class="etiqueta">Recepción</p>
+    <h2>Salón Andrés Soler</h2>
+    <p>Calle Primavera</p>
+    <div class="mapa-contenedor">
+      <iframe
+        title="Mapa del Salón Andrés Soler, recepción"
+        src="https://maps.google.com/maps?q=20.5809615,-100.4911548&z=17&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="acciones-mapa">
+      <a class="btn"
+         href="https://maps.app.goo.gl/kFRkE7ofRiL3dS2g9"
+         target="_blank"
+         rel="noopener"
+         aria-label="Abrir en Google Maps la ruta hacia el Salón Andrés Soler">Cómo llegar</a>
+    </div>
+  </section>
+
+  <div class="divisor"><span>✦</span></div>
+
+  <!-- ===== FECHA + CONTADOR ===== -->
+  <section class="fecha-bloque reveal">
+    <p class="etiqueta">Reserva la fecha</p>
+    <h2>Febrero</h2>
+    <div class="fecha-numero">06</div>
+    <p class="fecha-mes">Sábado · 2027</p>
+    <p class="fecha-dia">Tres de la tarde</p>
+
+    <div class="contador" id="contador">
+      <div class="contador-item">
+        <span class="contador-num" id="dias">00</span>
+        <span class="contador-label">Días</span>
+      </div>
+      <div class="contador-item">
+        <span class="contador-num" id="horas">00</span>
+        <span class="contador-label">Horas</span>
+      </div>
+      <div class="contador-item">
+        <span class="contador-num" id="minutos">00</span>
+        <span class="contador-label">Minutos</span>
+      </div>
+      <div class="contador-item">
+        <span class="contador-num" id="segundos">00</span>
+        <span class="contador-label">Segundos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ITINERARIO ===== -->
+  <section class="reveal">
+    <p class="etiqueta">Itinerario</p>
+    <h2>Sábado 6 de febrero</h2>
+
+    <ol class="linea-tiempo">
+      <li class="momento momento-clave">
+        <p class="momento-hora">3:00 PM</p>
+        <h3>Misa nupcial</h3>
+        <p>Ceremonia religiosa de los novios.</p>
+      </li>
+
+      <li class="momento momento-clave">
+        <p class="momento-hora">Después de la misa</p>
+        <h3>Recepción</h3>
+        <p>Celebración con familiares y amigos.</p>
+        <p class="momento-lugar">
+          Salón Andrés Soler · Calle Primavera ·
+          <a href="#recepcion">Ver mapa</a>
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <div class="divisor"><span>✦</span></div>
+
+  <!-- ===== RSVP ===== -->
+  <section class="rsvp reveal">
+    <p class="etiqueta">Confirmación de asistencia</p>
+    <h2>¿Nos acompañas?</h2>
+    <p>Por favor confirma tu asistencia.</p>
+
+    <form id="form-rsvp">
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+      </div>
+
+      <div class="campo">
+        <label for="asistentes">Número de asistentes</label>
+        <select id="asistentes" name="asistentes" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="1">1 persona</option>
+          <option value="2">2 personas</option>
+          <option value="3">3 personas</option>
+          <option value="4">4 personas</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="mensaje">Mensaje para los novios (opcional)</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Déjanos unas palabras..."></textarea>
+      </div>
+
+      <button type="submit" class="btn">Confirmar asistencia</button>
+    </form>
+
+    <p class="mensaje-exito" id="exito">
+      ¡Gracias por confirmar! Nos alegra compartir este día contigo.
+    </p>
+  </section>
+
+  <!-- ===== PIE ===== -->
+  <footer>
+    <p class="iniciales">M & C</p>
+    <p>06 · 02 · 2027</p>
+  </footer>
+
+</div>
+
+<script>
+  /* ===== CONTADOR REGRESIVO ===== */
+  const fechaBoda = new Date('2027-02-06T15:00:00').getTime();
+
+  function actualizarContador() {
+    const ahora = new Date().getTime();
+    const diferencia = fechaBoda - ahora;
+
+    if (diferencia <= 0) {
+      document.getElementById('contador').innerHTML =
+        '<p style="color:#fff; letter-spacing:0.2em; text-transform:uppercase; font-size:0.8rem;">¡Hoy es el gran día!</p>';
+      return;
+    }
+
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+    document.getElementById('dias').textContent = String(dias).padStart(2, '0');
+    document.getElementById('horas').textContent = String(horas).padStart(2, '0');
+    document.getElementById('minutos').textContent = String(minutos).padStart(2, '0');
+    document.getElementById('segundos').textContent = String(segundos).padStart(2, '0');
+  }
+
+  actualizarContador();
+  setInterval(actualizarContador, 1000);
+
+  /* ===== ANIMACIÓN AL HACER SCROLL ===== */
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach((el) => observador.observe(el));
+
+  /* ===== FORMULARIO RSVP ===== */
+  document.getElementById('form-rsvp').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const asistentes = document.getElementById('asistentes').value;
+
+    if (!nombre || !asistentes) return;
+
+    console.log('Confirmación:', { nombre, asistentes, mensaje: document.getElementById('mensaje').value });
+
+    this.style.display = 'none';
+    document.getElementById('exito').style.display = 'block';
+  });
+</script>
+
+<script>
+  /* ===== APERTURA DEL SOBRE ===== */
+  const sobre = document.getElementById('sobre');
+
+  function abrirSobre() {
+    if (sobre.classList.contains('abierto')) return;
+    sobre.classList.add('abierto');
+    setTimeout(() => sobre.classList.add('saliendo'), 2500);
+    setTimeout(() => {
+      sobre.remove();
+      document.body.classList.remove('sobre-activo');
+    }, 3700);
+  }
+
+  document.getElementById('envelope').addEventListener('click', abrirSobre);
+</script>
+
+</body>
+</html>
