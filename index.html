@@ -918,6 +918,8 @@
 
 </div>
 
+<audio id="musica-boda" src="Contigo.mp3" preload="auto"></audio>
+
 <script>
   /* ===== CONTADOR REGRESIVO ===== */
   const fechaBoda = new Date('2027-02-06T15:00:00').getTime();
@@ -976,10 +978,14 @@
 <script>
   /* ===== APERTURA DEL SOBRE ===== */
   const sobre = document.getElementById('sobre');
+  const musicaBoda = document.getElementById('musica-boda');
 
   function abrirSobre() {
     if (sobre.classList.contains('abierto')) return;
     sobre.classList.add('abierto');
+    musicaBoda.play().catch((error) => {
+      console.error('No se pudo reproducir Contigo.mp3:', error);
+    });
     setTimeout(() => sobre.classList.add('saliendo'), 2500);
     setTimeout(() => {
       sobre.remove();
