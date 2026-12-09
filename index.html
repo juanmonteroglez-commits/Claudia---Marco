@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nuestra Boda · Marco & Claudia</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Italianno&family=Montserrat:wght@300;400;500&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
 <style>
   /* ===== RESET Y BASE ===== */
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -77,20 +77,26 @@
   }
 
   .nombres {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(3rem, 12vw, 5.5rem);
+    font-family: 'Monsieur La Doulaise', cursive;
+    font-weight: 400;
+    font-size: clamp(5rem, 17vw, 8rem);
     line-height: 1.05;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
     animation: fadeUp 1.6s ease 0.2s both;
   }
 
   .nombres .amp {
-    font-style: italic;
-    font-size: 0.55em;
+    font-family: 'Monsieur La Doulaise', cursive;
+    font-style: normal;
+    font-size: 0.65em;
     display: block;
-    margin: 12px 0;
+    margin: 18px 0;
     font-weight: 400;
+  }
+
+  .nombres .inicial {
+    font-family: 'Italianno', cursive;
+    font-size: 0.9em;
   }
 
   .separador {
@@ -688,9 +694,9 @@
   <header class="portada">
     <p class="subtitulo-portada">Nos casamos</p>
     <h1 class="nombres">
-      Marco
-      <span class="amp">&</span>
-      Claudia
+      <span class="inicial">M</span>arco
+      <span class="amp">&amp;</span>
+      <span class="inicial">C</span>laudia
     </h1>
     <div class="separador"></div>
     <p class="fecha-portada">06 · 02 · 2027</p>
