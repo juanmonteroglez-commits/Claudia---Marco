@@ -130,6 +130,10 @@
     position: relative;
   }
 
+  .invitacion > section:nth-of-type(even):not(.fecha-bloque):not(.dresscode) {
+    background: #f6f3ec;
+  }
+
   .etiqueta {
     font-size: 0.68rem;
     letter-spacing: 0.45em;
@@ -170,7 +174,7 @@
     content: '';
     height: 1px;
     flex: 1;
-    background: var(--gris-claro);
+    background: #c9c1b2;
   }
 
   .divisor span {
@@ -742,6 +746,7 @@
     <h2>Misa nupcial</h2>
     <p>Templo de San Isidro Labrador</p>
     <p>Sábado 6 de febrero de 2027 · 3:00 PM</p>
+    <p class="texto-grande">Los invitamos a acompañarnos en la celebración de nuestra unión y compartir este momento tan especial.</p>
     <div class="mapa-contenedor">
       <iframe
         title="Mapa del Templo de San Isidro Labrador, iglesia de la misa"
@@ -765,6 +770,7 @@
     <p class="etiqueta">Recepción</p>
     <h2>Salón Andrés Soler</h2>
     <p>Calle Primavera</p>
+    <p class="texto-grande">Los esperamos en el salón para celebrar juntos este día tan especial.</p>
     <div class="mapa-contenedor">
       <iframe
         title="Mapa del Salón Andrés Soler, recepción"
