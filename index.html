@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nuestra Boda · Marco Antonio & Claudia</title>
+<title>Nuestra Boda · Marco & Claudia</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   /* ===== RESET Y BASE ===== */
@@ -115,28 +115,6 @@
     color: var(--gris);
     margin-top: 8px;
     animation: fadeUp 1.6s ease 1s both;
-  }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 45px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.65rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gris);
-    animation: bounce 2.2s ease-in-out infinite;
-    z-index: 2;
-  }
-
-  .scroll-hint::after {
-    content: '';
-    display: block;
-    width: 1px;
-    height: 28px;
-    background: var(--negro);
-    margin: 10px auto 0;
   }
 
   /* ===== SECCIONES ===== */
@@ -253,6 +231,25 @@
     display: block;
   }
 
+  .btn-calendario {
+    display: inline-block;
+    margin-top: 38px;
+    padding: 13px 32px;
+    border: 1px solid rgba(255,255,255,0.7);
+    color: var(--blanco);
+    background: transparent;
+    text-decoration: none;
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+
+  .btn-calendario:hover {
+    background: var(--blanco);
+    color: var(--negro);
+  }
+
   /* ===== MAPAS ===== */
   .mapa-contenedor {
     width: 100%;
@@ -357,6 +354,25 @@
   }
 
   .momento-lugar a:hover { border-color: var(--negro); }
+
+  /* ===== MESA DE REGALOS ===== */
+  .mesa-regalos {
+    background: var(--beige);
+  }
+
+  .mesa-regalos-contenido {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .mesa-regalos-contenido .texto-grande {
+    margin-bottom: 18px;
+  }
+
+  .mesa-regalos-contenido p {
+    max-width: 44ch;
+    margin: 0 auto;
+  }
 
   /* ===== BOTÓN ===== */
   .btn {
@@ -641,7 +657,7 @@
     <div class="env-fondo"></div>
     <div class="env-carta">
       <small>Nos casamos</small>
-      <strong>Marco Antonio &amp; Claudia</strong>
+      <strong>Marco &amp; Claudia</strong>
       <span>06 · 02 · 2027</span>
     </div>
     <div class="env-izq"></div>
@@ -672,14 +688,13 @@
   <header class="portada">
     <p class="subtitulo-portada">Nos casamos</p>
     <h1 class="nombres">
-      Marco Antonio
+      Marco
       <span class="amp">&</span>
       Claudia
     </h1>
     <div class="separador"></div>
     <p class="fecha-portada">06 · 02 · 2027</p>
     <p class="lugar-portada">Salón Andrés Soler</p>
-    <div class="scroll-hint">Desliza</div>
   </header>
 
   <!-- ===== FRASE ===== -->
@@ -714,8 +729,6 @@
       </div>
     </div>
   </section>
-
-  <div class="divisor"><span>✦</span></div>
 
   <!-- ===== CEREMONIA ===== -->
   <section class="reveal" id="ceremonia">
@@ -792,6 +805,12 @@
         <span class="contador-label">Segundos</span>
       </div>
     </div>
+
+    <a class="btn-calendario"
+       href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Marco%20%26%20Claudia&dates=20270206T150000/20270206T210000&details=Ceremonia%20de%20boda%20de%20Marco%20y%20Claudia.&location=Templo%20de%20San%20Isidro%20Labrador%20%7C%20Sal%C3%B3n%20Andr%C3%A9s%20Soler"
+       target="_blank"
+       rel="noopener"
+       aria-label="Agregar la boda al calendario">Agregar al calendario</a>
   </section>
 
   <!-- ===== ITINERARIO ===== -->
@@ -816,6 +835,20 @@
         </p>
       </li>
     </ol>
+  </section>
+
+  <!-- ===== MESA DE REGALOS ===== -->
+  <section class="mesa-regalos reveal">
+    <div class="mesa-regalos-contenido">
+      <p class="etiqueta">Mesa de regalos</p>
+      <h2>Su presencia es nuestro mayor regalo</h2>
+      <p class="texto-grande">
+        Si deseas tener un detalle con nosotros, será recibido con mucho cariño.
+      </p>
+      <p>
+        Gracias por acompañarnos y por ser parte de este momento tan especial.
+      </p>
+    </div>
   </section>
 
   <div class="divisor"><span>✦</span></div>
