@@ -135,6 +135,14 @@
     background: #f6f3ec;
   }
 
+  .invitacion > section.familia-seccion:nth-of-type(even) {
+    background-color: #f1ecdf;
+    background-image:
+      linear-gradient(135deg, rgba(255,255,255,0.22), rgba(169,157,130,0.06)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 180'%3E%3Cg fill='none' stroke='%23a99d82' stroke-opacity='.17' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 90C34 90 34 40 68 40S102 90 120 90 172 40 206 40 206 90 240 90'/%3E%3Cpath d='M0 95C34 95 39 45 68 45S102 95 120 95 172 45 206 45 206 95 240 95'/%3E%3Cpath d='M48 61C35 53 30 43 29 32 41 36 49 46 48 61ZM87 57C99 49 104 39 105 28 93 32 86 42 87 57ZM153 57C141 49 136 39 135 28 147 32 154 42 153 57ZM192 61C205 53 210 43 211 32 199 36 191 46 192 61Z'/%3E%3Cpath d='M120 71C113 63 114 54 120 48 126 54 127 63 120 71ZM120 109C113 117 114 126 120 132 126 126 127 117 120 109ZM101 90C109 83 114 84 120 90 114 96 109 97 101 90ZM139 90C131 83 126 84 120 90 126 96 131 97 139 90Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='1' transform='translate(-1 -1)'%3E%3Cpath d='M0 90C34 90 34 40 68 40S102 90 120 90 172 40 206 40 206 90 240 90M0 95C34 95 39 45 68 45S102 95 120 95 172 45 206 45 206 95 240 95'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, 240px 180px;
+  }
+
   .etiqueta {
     font-size: 0.68rem;
     letter-spacing: 0.45em;
@@ -722,7 +730,7 @@
   </section>
 
   <!-- ===== PADRES Y PADRINOS ===== -->
-  <section class="reveal">
+  <section class="reveal familia-seccion">
     <p class="etiqueta">Nuestras familias</p>
     <h2>Con todo nuestro cariño</h2>
     <div class="familias">
