@@ -374,6 +374,145 @@
 
   .momento-lugar a:hover { border-color: var(--negro); }
 
+  /* ===== MEMORIAS ===== */
+  .memorias {
+    background-color: var(--beige);
+  }
+
+  .memorias-intro {
+    max-width: 44ch;
+    margin: 0 auto;
+  }
+
+  .memoria-carrusel {
+    position: relative;
+    max-width: 620px;
+    margin: 38px auto 0;
+  }
+
+  .memoria-ventana {
+    overflow: hidden;
+    padding: 14px 0 20px;
+  }
+
+  .memoria-pista {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .memoria-diapositiva {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 44px;
+  }
+
+  .memoria-marco {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid #d5cbb8;
+    background: #e9e3d7;
+    box-shadow: 0 18px 42px rgba(44, 35, 20, 0.12);
+  }
+
+  .memoria-marco::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255,255,255,0.72);
+    pointer-events: none;
+  }
+
+  .memoria-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #f8f5ed, #e9e2d4);
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+
+  .memoria-placeholder span {
+    color: #9c8d70;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+  }
+
+  .memoria-placeholder p {
+    color: #554d41;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-style: italic;
+  }
+
+  .memoria-placeholder small {
+    color: #817866;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+  }
+
+  .memoria-control {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(130, 116, 91, 0.45);
+    border-radius: 50%;
+    background: rgba(250,248,243,0.94);
+    color: #51493c;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .memoria-control:hover {
+    background: #51493c;
+    color: var(--blanco);
+  }
+
+  .memoria-control:focus-visible,
+  .memoria-punto:focus-visible {
+    outline: 2px solid #817866;
+    outline-offset: 3px;
+  }
+
+  .memoria-anterior { left: 22px; }
+  .memoria-siguiente { right: 22px; }
+
+  .memoria-puntos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .memoria-punto {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 1px solid #817866;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+
+  .memoria-punto[aria-pressed="true"] {
+    background: #817866;
+    transform: scale(1.2);
+  }
+
   /* ===== MESA DE REGALOS ===== */
   .mesa-regalos {
     background: var(--beige);
@@ -635,6 +774,10 @@
     .portada::after { inset: 23px; }
     .linea-tiempo { margin-top: 40px; }
     .momento { padding-left: 22px; }
+    .memoria-diapositiva { padding: 0 34px; }
+    .memoria-control { width: 36px; height: 36px; }
+    .memoria-anterior { left: 16px; }
+    .memoria-siguiente { right: 16px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -894,6 +1037,74 @@
     </ol>
   </section>
 
+  <!-- ===== MEMORIAS ===== -->
+  <section class="memorias reveal">
+    <p class="etiqueta">Memorias</p>
+    <h2>Un poco de nuestra historia</h2>
+    <p class="memorias-intro">Cada recuerdo guarda un instante especial de nuestro camino juntos.</p>
+
+    <div class="memoria-carrusel" role="region" aria-label="Carrusel de memorias">
+      <button class="memoria-control memoria-anterior" type="button" data-memoria-mover="-1" aria-label="Ver foto anterior">‹</button>
+      <div class="memoria-ventana">
+        <div class="memoria-pista" id="memoria-pista">
+          <figure class="memoria-diapositiva" aria-label="Foto 1 de 5">
+            <div class="memoria-marco">
+              <div class="memoria-placeholder">
+                <span aria-hidden="true">✦</span>
+                <p>Un recuerdo especial</p>
+                <small>memoria-01.jpg</small>
+              </div>
+            </div>
+          </figure>
+          <figure class="memoria-diapositiva" aria-label="Foto 2 de 5">
+            <div class="memoria-marco">
+              <div class="memoria-placeholder">
+                <span aria-hidden="true">✦</span>
+                <p>Un recuerdo especial</p>
+                <small>memoria-02.jpg</small>
+              </div>
+            </div>
+          </figure>
+          <figure class="memoria-diapositiva" aria-label="Foto 3 de 5">
+            <div class="memoria-marco">
+              <div class="memoria-placeholder">
+                <span aria-hidden="true">✦</span>
+                <p>Un recuerdo especial</p>
+                <small>memoria-03.jpg</small>
+              </div>
+            </div>
+          </figure>
+          <figure class="memoria-diapositiva" aria-label="Foto 4 de 5">
+            <div class="memoria-marco">
+              <div class="memoria-placeholder">
+                <span aria-hidden="true">✦</span>
+                <p>Un recuerdo especial</p>
+                <small>memoria-04.jpg</small>
+              </div>
+            </div>
+          </figure>
+          <figure class="memoria-diapositiva" aria-label="Foto 5 de 5">
+            <div class="memoria-marco">
+              <div class="memoria-placeholder">
+                <span aria-hidden="true">✦</span>
+                <p>Un recuerdo especial</p>
+                <small>memoria-05.jpg</small>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <button class="memoria-control memoria-siguiente" type="button" data-memoria-mover="1" aria-label="Ver foto siguiente">›</button>
+    </div>
+    <div class="memoria-puntos" role="group" aria-label="Seleccionar foto">
+      <button class="memoria-punto" type="button" data-memoria-indice="0" aria-label="Mostrar foto 1" aria-pressed="true"></button>
+      <button class="memoria-punto" type="button" data-memoria-indice="1" aria-label="Mostrar foto 2" aria-pressed="false"></button>
+      <button class="memoria-punto" type="button" data-memoria-indice="2" aria-label="Mostrar foto 3" aria-pressed="false"></button>
+      <button class="memoria-punto" type="button" data-memoria-indice="3" aria-label="Mostrar foto 4" aria-pressed="false"></button>
+      <button class="memoria-punto" type="button" data-memoria-indice="4" aria-label="Mostrar foto 5" aria-pressed="false"></button>
+    </div>
+  </section>
+
   <!-- ===== MESA DE REGALOS ===== -->
   <section class="mesa-regalos reveal">
     <div class="mesa-regalos-contenido">
@@ -995,6 +1206,38 @@
   }, { threshold: 0.15 });
 
   document.querySelectorAll('.reveal').forEach((el) => observador.observe(el));
+
+  /* ===== CARRUSEL DE MEMORIAS ===== */
+  const memoriaPista = document.getElementById('memoria-pista');
+  const memoriaDiapositivas = Array.from(memoriaPista.children);
+  const memoriaPuntos = Array.from(document.querySelectorAll('.memoria-punto'));
+  let memoriaActual = 0;
+
+  function mostrarMemoria(indice) {
+    memoriaActual = (indice + memoriaDiapositivas.length) % memoriaDiapositivas.length;
+    memoriaPista.style.transform = `translateX(-${memoriaActual * 100}%)`;
+
+    memoriaDiapositivas.forEach((diapositiva, posicion) => {
+      diapositiva.setAttribute('aria-hidden', String(posicion !== memoriaActual));
+    });
+    memoriaPuntos.forEach((punto, posicion) => {
+      punto.setAttribute('aria-pressed', String(posicion === memoriaActual));
+    });
+  }
+
+  document.querySelectorAll('[data-memoria-mover]').forEach((control) => {
+    control.addEventListener('click', () => {
+      mostrarMemoria(memoriaActual + Number(control.dataset.memoriaMover));
+    });
+  });
+
+  memoriaPuntos.forEach((punto) => {
+    punto.addEventListener('click', () => {
+      mostrarMemoria(Number(punto.dataset.memoriaIndice));
+    });
+  });
+
+  mostrarMemoria(0);
 
   /* ===== FORMULARIO RSVP ===== */
   document.getElementById('form-rsvp').addEventListener('submit', function (e) {
