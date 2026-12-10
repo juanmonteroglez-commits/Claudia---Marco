@@ -189,24 +189,18 @@
 
   /* Línea decorativa entre secciones */
   .divisor {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    padding: 0 35px;
+    width: min(100%, 480px);
+    aspect-ratio: 7 / 2;
+    margin: 0 auto;
+    overflow: hidden;
   }
 
-  .divisor::before, .divisor::after {
-    content: '';
-    height: 1px;
-    flex: 1;
-    background: #c9c1b2;
-  }
-
-  .divisor span {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    color: var(--negro);
+  .divisor img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 
   /* ===== FECHA / CONTADOR ===== */
@@ -879,6 +873,8 @@
     <img class="anillos-portada" src="anillos.png" alt="" aria-hidden="true">
   </header>
 
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
+
   <!-- ===== FRASE ===== -->
   <section class="reveal">
     <p class="etiqueta">Con la bendición de Dios y nuestros padres</p>
@@ -891,6 +887,8 @@
       el día más importante de nuestras vidas.
     </p>
   </section>
+
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
 
   <!-- ===== PADRES Y PADRINOS ===== -->
   <section class="reveal familia-seccion">
@@ -911,6 +909,8 @@
       </div>
     </div>
   </section>
+
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
 
   <!-- ===== CEREMONIA ===== -->
   <section class="reveal" id="ceremonia">
@@ -937,6 +937,8 @@
     </div>
   </section>
 
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
+
   <!-- ===== MAPA DEL SALÓN ===== -->
   <section class="reveal" id="recepcion">
     <p class="etiqueta">Recepción</p>
@@ -961,7 +963,7 @@
     </div>
   </section>
 
-  <div class="divisor"><span>✦</span></div>
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
 
   <!-- ===== FECHA + CONTADOR ===== -->
   <section class="fecha-bloque reveal">
@@ -996,6 +998,8 @@
        rel="noopener"
        aria-label="Agregar la boda al calendario">Agregar al calendario</a>
   </section>
+
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
 
   <!-- ===== ITINERARIO ===== -->
   <section class="reveal">
@@ -1057,6 +1061,8 @@
     </ol>
   </section>
 
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
+
   <!-- ===== CÓDIGO DE VESTIMENTA ===== -->
   <section class="dresscode reveal">
     <p class="etiqueta">Código de vestimenta</p>
@@ -1066,6 +1072,8 @@
       ideal para celebrar juntos esta ocasión tan especial.
     </p>
   </section>
+
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
 
   <!-- ===== MEMORIAS ===== -->
   <section class="memorias reveal">
@@ -1135,6 +1143,8 @@
     </div>
   </section>
 
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
+
   <!-- ===== MESA DE REGALOS ===== -->
   <section class="mesa-regalos reveal">
     <div class="mesa-regalos-contenido">
@@ -1149,7 +1159,7 @@
     </div>
   </section>
 
-  <div class="divisor"><span>✦</span></div>
+  <div class="divisor"><img src="divisor.png" alt="" aria-hidden="true"></div>
 
   <!-- ===== RSVP ===== -->
   <section class="rsvp reveal">
