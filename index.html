@@ -492,6 +492,11 @@
     max-width: 520px;
     margin: 35px auto 0;
   }
+  .estado-mensajes {
+    margin: 20px auto 0;
+    color: var(--gris);
+    font-size: 0.85rem;
+  }
   .mensaje-publicado {
     padding-top: 16px;
     border-top: 1px solid #c9c1b2;
@@ -1037,6 +1042,7 @@
     </form>
 
     <div class="mensajes-publicados" id="mensajes-publicados" aria-live="polite"></div>
+    <p class="estado-mensajes" id="estado-mensajes" role="status" aria-live="polite"></p>
   </section>
 
   <!-- ===== MESA DE REGALOS ===== -->
@@ -1082,7 +1088,7 @@
     </form>
 
     <p class="mensaje-exito" id="exito">
-      ¡Gracias por confirmar! Nos alegra compartir este día contigo.
+      WhatsApp se abrió con tu confirmación. Solo falta tocar Enviar para compartirla.
     </p>
   </section>
 
@@ -1156,40 +1162,16 @@
 
     if (!nombre || !asistentes) return;
 
-    console.log('Confirmación:', { nombre, asistentes });
+    const mensaje = `Confirmo mi asistencia a la boda de Claudia y Marco.\n` +
+      `Nombre: ${nombre}\n` +
+      `Número de asistentes: ${asistentes}`;
+    const enlaceWhatsApp = `https://wa.me/524424386717?text=${encodeURIComponent(mensaje)}`;
+    window.open(enlaceWhatsApp, '_blank', 'noopener,noreferrer');
 
     this.style.display = 'none';
     document.getElementById('exito').style.display = 'block';
   });
 
-  document.getElementById('form-mensaje-novios').addEventListener('submit', function (e) {
-    e.preventDefault();
-    const campoNombre = document.getElementById('nombre-mensaje-novios');
-    const campoTexto = document.getElementById('texto-mensaje-novios');
-    const nombre = campoNombre.value.trim();
-    const texto = campoTexto.value.trim();
-
-    if (!nombre || !texto) {
-      const campoInvalido = nombre ? campoTexto : campoNombre;
-      campoInvalido.setCustomValidity('Completa este campo antes de dejar el mensaje.');
-      campoInvalido.reportValidity();
-      campoInvalido.addEventListener('input', () => campoInvalido.setCustomValidity(''), { once: true });
-      return;
-    }
-
-    const mensaje = document.createElement('article');
-    mensaje.className = 'mensaje-publicado';
-
-    const autor = document.createElement('h3');
-    autor.textContent = nombre;
-
-    const contenido = document.createElement('p');
-    contenido.textContent = texto;
-
-    mensaje.append(autor, contenido);
-    document.getElementById('mensajes-publicados').prepend(mensaje);
-    this.reset();
-  });
 </script>
 
 <script>
@@ -1212,6 +1194,7 @@
 
   document.getElementById('envelope').addEventListener('click', abrirSobre);
 </script>
+<script type="module" src="firebase.js"></script>
 
 </body>
 </html>
