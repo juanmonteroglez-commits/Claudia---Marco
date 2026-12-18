@@ -4,18 +4,10 @@ import {
   collection,
   getFirestore,
   onSnapshot,
-  orderBy,
-  query,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 // Reemplaza estos valores con la configuración de tu aplicación web de Firebase.
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyDVPqKJF8YpActtIhjIGe1CrJuWPPLsQCU",
   authDomain: "invitacion-boda-4e54a.firebaseapp.com",
@@ -24,9 +16,6 @@ const firebaseConfig = {
   messagingSenderId: "855726792266",
   appId: "1:855726792266:web:09774be657b552a75c50b3"
 };
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
 
 const formulario = document.getElementById("form-mensaje-novios");
 const listaMensajes = document.getElementById("mensajes-publicados");
@@ -40,12 +29,20 @@ if (Object.values(firebaseConfig).some((valor) => valor.startsWith("PEGA_AQUI_")
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const mensajesRef = collection(db, "mensajesNovios");
-  const mensajesOrdenados = query(mensajesRef, orderBy("createdAt", "desc"));
 
-  onSnapshot(mensajesOrdenados, (snapshot) => {
+  onSnapshot(mensajesRef, (snapshot) => {
     listaMensajes.replaceChildren();
+    estado.textContent = snapshot.empty ? "Aún no hay mensajes. ¡Puedes dejar el primero!" : "";
 
-    snapshot.forEach((documento) => {
+    const documentos = snapshot.docs.slice().sort((a, b) => {
+      const fechaA = a.data().createdAt;
+      const fechaB = b.data().createdAt;
+      const tiempoA = fechaA && typeof fechaA.toMillis === "function" ? fechaA.toMillis() : 0;
+      const tiempoB = fechaB && typeof fechaB.toMillis === "function" ? fechaB.toMillis() : 0;
+      return tiempoB - tiempoA;
+    });
+
+    documentos.forEach((documento) => {
       const datos = documento.data();
       if (typeof datos.nombre !== "string" || typeof datos.texto !== "string") return;
 
@@ -63,7 +60,7 @@ if (Object.values(firebaseConfig).some((valor) => valor.startsWith("PEGA_AQUI_")
     });
   }, (error) => {
     console.error("No se pudieron cargar los mensajes de Firestore:", error);
-    estado.textContent = "No se pudieron cargar los mensajes. Intenta de nuevo más tarde.";
+    estado.textContent = `No se pudieron cargar los mensajes (${error.code || "error"}).`;
   });
 
   formulario.addEventListener("submit", async (evento) => {
@@ -95,7 +92,7 @@ if (Object.values(firebaseConfig).some((valor) => valor.startsWith("PEGA_AQUI_")
       estado.textContent = "¡Gracias! Tu mensaje quedó guardado para los novios.";
     } catch (error) {
       console.error("No se pudo guardar el mensaje en Firestore:", error);
-      estado.textContent = "No se pudo guardar tu mensaje. Intenta de nuevo.";
+      estado.textContent = `No se pudo guardar tu mensaje (${error.code || "error"}).`;
     } finally {
       botonEnviar.disabled = false;
     }
